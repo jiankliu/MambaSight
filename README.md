@@ -8,7 +8,7 @@ This repository provides the [PyTorch model](model.py) shown in Figure 1 and a [
 
 ## Model architecture
 
-![Figure 1. Selective state space block, temporal information extraction and integration, and spatial image reconstruction.](figures/Figure_1.svg)
+![Figure 1. Selective state space block, temporal information extraction and integration, and spatial image reconstruction.](Figure.svg)
 
 **Temporal information extraction and integration.** For each spike sequence, the model learns to combine the current temporal position with the four positions on either side. Two fully connected layers map the 100 inputs at each position to 256 features. Four selective state space blocks and two groups of temporal convolutions integrate these features over time. Four aggregation heads compute weighted sums over the sequence. The model concatenates the four vectors and projects them into a single 256-dimensional vector.
 
