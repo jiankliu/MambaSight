@@ -37,22 +37,22 @@ with torch.inference_mode():
 print(prediction.shape)  # torch.Size([1, 1, 76, 152])
 ```
 
-## Prepare Natural Movie One samples
+## Data
 
 Each sample combines five recordings with 20 spike sequences per recording. The eight-frame window contains 256 temporal positions. Each output file pairs a `spikes` array of shape `[256, 100]` with a grayscale `target` array of shape `[1, 76, 152]`.
 
-The script expects preprocessed spike arrays and movie frames in the following layout.
+The script reads preprocessed spike arrays and movie frames. Replace `<stimulus>` with the directory name defined by `MOVIE` in `make_data.py`.
 
 ```text
 Allen_dataset/
-├── signal/natural_movie_one/<session>/<frame>/<presentation>.npz
-└── image/natural_movie_one/<frame>.png
+├── signal/<stimulus>/<session>/<frame>/<presentation>.npz
+└── image/<stimulus>/<frame>.png
 ```
 
 Each signal file must contain an `arr_0` array with 20 rows and at least 32 columns. The script takes the first 32 temporal positions per frame. Replace the example root with your data directory and choose a new output directory.
 
 ```bash
-python make_data.py --root /path/to/Allen_dataset --out movie_one --limit 10
+python make_data.py --root /path/to/Allen_dataset --out prepared_data --limit 10
 ```
 
 Omit `--limit` to export all complete samples. The script creates paired samples only. Dataset partitioning and training are outside the scope of this release.
